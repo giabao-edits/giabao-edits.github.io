@@ -5,8 +5,8 @@
   const panel = document.getElementById("layout-editor");
   if (!stage || !panel) return;
   const definitions = [
-    ["kar", "KAR", ".hero-name .name-start"],
-    ["rog", "ROG", ".hero-name .name-end"],
+    ["kar", "GIA", ".hero-name .name-start"],
+    ["rog", "BAO", ".hero-name .name-end"],
     ["avatar", "Avatar", ".avatar-panel"],
     ["restock", "Video Restock", ".hero-short-back"],
     ["rainbow", "Video Rainbow", ".hero-short-front"],

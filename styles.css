@@ -213,6 +213,9 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .contact-destinations { grid-column: 2; grid-row: 2; padding-left: 0; display: flex; flex-wrap: wrap; gap: 1rem 1.5rem; align-items: center; align-self: start; }
 .contact-avatar { flex-shrink: 0; width: clamp(5rem, 8vw, 7rem); aspect-ratio: 1; object-fit: cover; }
 .contact-links { display: grid; gap: .75rem; }
+.contact-item { display: flex; gap: 1.25rem; align-items: baseline; margin: 0; padding: .25rem 0; font-size: var(--body); overflow-wrap: anywhere; user-select: text; }
+.contact-label { flex: none; min-width: 4.5rem; opacity: .65; }
+.contact-destinations a.contact-value-link { display: inline; min-width: 0; padding: 0; }
 .contact-destinations a { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; width: fit-content; min-width: 9.5rem; font-size: var(--body); text-decoration: underline; text-underline-offset: .4rem; margin: 0; padding: .25rem 0; }
 .contact-destinations a svg { transition: transform var(--fast) var(--ease); }
 .contact-destinations a:hover svg { transform: translate(4px,-4px); }
@@ -264,10 +267,10 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   :root { --monument: clamp(10rem, min(28vw, 38svh), 28rem); }
   /* Leave a physical gap between KAR and the centered portrait, including its tilt. */
   .name-start, .name-end { font-size: min(18cqw, 33svh); letter-spacing: -.035em; translate: var(--layout-base-x, 0px) var(--layout-base-y, 0px); }
-  /* Positions chosen by the creator in the layout editor, normalized to this stage. */
+  /* Diagonal GIA / BAO, pulled toward the centre of the stage. */
   .hero-stage { --layout-stage-height: max(650px, calc(100svh - 84px)); }
-  .name-start { --layout-base-x: 7.4598cqw; --layout-base-y: calc(var(--layout-stage-height) * .024194); }
-  .name-end { --layout-base-x: -11.5203cqw; --layout-base-y: calc(var(--layout-stage-height) * -.159946); }
+  .name-start { --layout-base-x: 12cqw; --layout-base-y: calc(var(--layout-stage-height) * .024194); }
+  .name-end { --layout-base-x: -14cqw; --layout-base-y: calc(var(--layout-stage-height) * -.02); }
   .name-start { top: 2.5rem; left: var(--gutter); }
   /* Keep the desktop composition together on wide and short displays. */
   .hero-stage { width: min(100%, 100rem, max(71rem, calc((100svh - 84px) * 1.75))); margin-inline: auto; container-type: inline-size; }

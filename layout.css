@@ -1,0 +1,48 @@
+/* One shared content frame: every section's left and right edges line up
+   with the header, at most 80rem wide and centred on large screens. */
+:root { --frame: max(var(--gutter), calc((100% - 80rem) / 2)); }
+.site-header, .work-section, .about-section, .contact-section, .site-footer {
+  padding-left: var(--frame);
+  padding-right: var(--frame);
+}
+.hero-intro { left: max(var(--gutter), calc((100% - 80rem) / 2)); }
+
+/* Signature Work: four per row, the last row centred so it never leaves a gap. */
+.short-grid {
+  max-width: none;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  --cols: 4;
+  --gap-x: clamp(1rem, 1.6vw, 1.5rem);
+  gap: 2.25rem var(--gap-x);
+}
+.short-card { flex: 0 0 calc((100% - (var(--cols) - 1) * var(--gap-x)) / var(--cols)); }
+.work-section .section-intro { max-width: none; }
+
+/* About and contact share the same two columns, with text kept to a readable width. */
+@media (min-width: 781px) {
+  .about-section, .contact-section { grid-template-columns: minmax(0, 1fr) minmax(0, 2.4fr); }
+}
+.about-words { max-width: 46rem; }
+
+@media (min-width: 700px) and (max-width: 999px) {
+  .short-grid { --cols: 3; }
+}
+@media (max-width: 699px) {
+  .short-grid { --cols: 2; --gap-x: 1rem; gap: 1.75rem var(--gap-x); }
+}
+@media (max-width: 340px) {
+  .short-grid { --cols: 1; }
+}
+
+/* Hero: keep the 3D pieces from cutting into the avatar while the scene tilts.
+   The front video sits well in front of the avatar and a little further right;
+   GIA keeps a clear gap from the avatar's top-left corner. */
+.hero-short-front { transform: rotateY(-14deg) rotateZ(8deg) translateZ(140px); }
+.hero-short-back { transform: rotateY(14deg) rotateZ(-9deg) translateZ(-90px); }
+@media (min-width: 781px) {
+  .hero-short-front { left: calc(47.5% + var(--hero-avatar-size) * .8 - var(--hero-card-size) / 2); }
+  .name-start { --layout-base-x: 8cqw; }
+  .name-end { --layout-base-x: -9.5cqw; }
+}

@@ -1,19 +1,16 @@
 (() => {
   "use strict";
   const shorts = [
-    { file: 10, title: "OMG New Invisible Bug Free Divine" },
-    { file: 3, title: "New Trick" },
-    { file: 4, title: "High Fence vs All Guards" },
-    { file: 1, title: "Rainbow Stairs vs Huge Dark Bosses!" },
-    { file: 7, title: "1Qa Speed" },
-    { file: 8, title: "How to Steal an Egg" },
-    { file: 9, title: "Sunlion vs Aetheron" },
-    { file: 2, title: "How Eggs Get Restock" },
-    { file: 5, title: "This Is How Eggs Reset!" },
-    { file: 6, title: "I Miss Old Roblox" }
+    { file: 1, title: "From Zero to Millions of Views" },
+    { file: 2, title: "Talking Head: Before & After" },
+    { file: 3, title: "Anime Compositing in After Effects" },
+    { file: 4, title: "Martinique Travel Vlog" },
+    { file: 5, title: "Talking Head Explainer" },
+    { file: 6, title: "The Forgotten Poor Chicken" },
+    { file: 7, title: "Animated Story with Vietnamese Subtitles" }
   ].map(({ title, file }) => {
     const number = String(file).padStart(2, "0");
-    return { title, src: `media/video-${number}.mp4`, poster: `media/poster-${number}.jpg` };
+    return { title, src: `media/work-${number}.mp4`, poster: `media/work-${number}.jpg` };
   });
   const body = document.body;
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -119,7 +116,7 @@
       title.textContent = short.title;
       const category = document.createElement("span");
       category.className = "queue-category";
-      category.textContent = "Roblox Short";
+      category.textContent = "Short";
       copy.append(title, category);
       button.append(image, copy);
       fragment.append(button);
@@ -142,7 +139,7 @@
     activeVideo = ((index % shorts.length) + shorts.length) % shorts.length;
     const short = shorts[activeVideo];
     playerTitle.textContent = short.title;
-    if (playerDescription) playerDescription.textContent = "A Roblox Short by Karrog.";
+    if (playerDescription) playerDescription.textContent = "A Short edited by Gia Bao.";
     if (playerPosition) playerPosition.textContent = `${activeVideo + 1} of ${shorts.length}`;
     playerSource.href = short.src;
     playerSource.setAttribute("aria-label", `Open ${short.title} in a new tab`);
@@ -159,7 +156,7 @@
     video.preload = "metadata";
     video.poster = short.poster;
     video.src = short.src;
-    video.title = `${short.title} — Karrog`;
+    video.title = `${short.title} — edited by Gia Bao`;
     video.setAttribute("aria-label", short.title);
     video.textContent = "Your browser does not support HTML5 video. Use the link to open this video in a new tab.";
     playingVideo = video;
@@ -247,8 +244,8 @@
     const defs = document.createElementNS(svgNamespace, "defs");
     svg.append(defs);
     const glyphClips = spans.map((span, index) => {
-      const mediaId = `karrog-refraction-media-${index}`;
-      const glyphId = `karrog-refraction-glyph-${index}`;
+      const mediaId = `name-refraction-media-${index}`;
+      const glyphId = `name-refraction-glyph-${index}`;
       const mediaClip = document.createElementNS(svgNamespace, "clipPath");
       mediaClip.id = mediaId;
       mediaClip.setAttribute("clipPathUnits", "userSpaceOnUse");
